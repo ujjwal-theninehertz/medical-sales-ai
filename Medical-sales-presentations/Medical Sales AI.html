@@ -1,0 +1,1107 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Medical Sales AI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a briefing document. Dark masthead with the four proof figures, then a sticky
+   contents rail beside eleven numbered sections that follow the product's own page order. */
+:root {
+  --bg: #f6f7fc;
+  --surface: #ffffff;
+  --surface-2: #eef1fd;
+  --ink: #16143a;
+  --ink-2: #474b68;
+  --ink-3: #6b6f8e;
+  --line: #e1e4f2;
+  --brand: #4a3fc2;
+  --brand-ink: #3d329e;
+  --accent: #0f766e;
+  --accent-soft: #e5f6f3;
+  --mast: #16143a;
+  --mast-line: #2c2865;
+  --mast-ink: #ffffff;
+  --mast-ink-2: #c3c6ee;
+  --mast-accent: #5eead4;
+  --good: #047857;
+  --bad: #b42318;
+  --chart-champ: #4a3fc2;
+  --chart-actual: #0d9488;
+  --chart-muted: #c7cbe3;
+  --grid: #e8eaf4;
+  --shadow: 0 1px 2px rgb(22 20 58 / 0.04), 0 6px 24px -8px rgb(22 20 58 / 0.10);
+
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-base: 0.9375rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.625rem;
+  --fs-2xl: 2.125rem;
+  --fs-3xl: clamp(2rem, 4.2vw, 2.875rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c0b1d;
+    --surface: #14132b;
+    --surface-2: #1c1a40;
+    --ink: #eceefe;
+    --ink-2: #b9bcdc;
+    --ink-3: #9094b8;
+    --line: #29274f;
+    --brand: #8d99ee;
+    --brand-ink: #a9b2f3;
+    --accent: #5eead4;
+    --accent-soft: #0f2c2a;
+    --mast: #121130;
+    --mast-line: #29274f;
+    --mast-ink: #ffffff;
+    --mast-ink-2: #b9bcdc;
+    --mast-accent: #5eead4;
+    --good: #34d399;
+    --bad: #f87171;
+    --chart-champ: #6b72e3;
+    --chart-actual: #0d9488;
+    --chart-muted: #3b3968;
+    --grid: #23214a;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -10px rgb(0 0 0 / 0.5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c0b1d;
+  --surface: #14132b;
+  --surface-2: #1c1a40;
+  --ink: #eceefe;
+  --ink-2: #b9bcdc;
+  --ink-3: #9094b8;
+  --line: #29274f;
+  --brand: #8d99ee;
+  --brand-ink: #a9b2f3;
+  --accent: #5eead4;
+  --accent-soft: #0f2c2a;
+  --mast: #121130;
+  --mast-line: #29274f;
+  --mast-ink: #ffffff;
+  --mast-ink-2: #b9bcdc;
+  --mast-accent: #5eead4;
+  --good: #34d399;
+  --bad: #f87171;
+  --chart-champ: #6b72e3;
+  --chart-actual: #0d9488;
+  --chart-muted: #3b3968;
+  --grid: #23214a;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -10px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+a { color: var(--brand-ink); }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.mono { font-family: var(--font-mono); }
+.num { font-variant-numeric: tabular-nums; }
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* ---------- masthead ---------- */
+.mast { background: var(--mast); color: var(--mast-ink); border-bottom: 1px solid var(--mast-line); }
+.mast .wrap { padding-block: 40px 36px; display: grid; gap: 28px; }
+.mast-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: grid; place-items: center;
+  background: var(--chart-champ); color: #ffffff;
+  font-weight: 700; font-size: 1rem;
+}
+.brand-name { font-weight: 600; font-size: var(--fs-md); line-height: 1.2; }
+.brand-sub { font-size: var(--fs-sm); color: var(--mast-ink-2); line-height: 1.3; }
+.mast .eyebrow { color: var(--mast-ink-2); }
+.mast h1 {
+  font-size: var(--fs-3xl);
+  line-height: 1.12;
+  font-weight: 700;
+  max-width: 21ch;
+}
+.mast h1 em { font-style: normal; color: var(--mast-accent); }
+.mast-lede { max-width: 66ch; color: var(--mast-ink-2); font-size: var(--fs-md); }
+.proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--mast-line); }
+.proof > div { padding: 18px 20px 4px 0; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.proof > div + div { padding-left: 20px; border-left: 1px solid var(--mast-line); }
+.proof .v { font-size: var(--fs-2xl); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+.proof .l { font-size: var(--fs-sm); font-weight: 600; }
+.proof .s { font-size: var(--fs-xs); color: var(--mast-ink-2); line-height: 1.45; }
+
+/* ---------- page grid ---------- */
+.page { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 48px; padding-block: 40px 64px; }
+.rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; display: grid; gap: 18px; }
+.rail .eyebrow { margin-bottom: 6px; }
+.rail a {
+  display: grid; grid-template-columns: 26px 1fr; gap: 6px;
+  padding: 5px 8px; margin-left: -8px; border-radius: 6px;
+  color: var(--ink-2); text-decoration: none; font-size: var(--fs-sm); line-height: 1.35;
+}
+.rail a span:first-child { font-family: var(--font-mono); color: var(--ink-3); font-size: var(--fs-xs); padding-top: 1px; }
+.rail a:hover { background: var(--surface-2); color: var(--ink); }
+.rail a[aria-current="true"] { background: var(--surface-2); color: var(--brand-ink); font-weight: 600; }
+.toc-mobile { display: none; }
+
+main { min-width: 0; display: grid; gap: 0; }
+.part {
+  display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+  padding-block: 8px 4px;
+}
+.part h2 { font-size: var(--fs-sm); font-family: var(--font-mono); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-ink); }
+.part p { font-size: var(--fs-sm); color: var(--ink-3); }
+.part + .sec { border-top: 0; }
+
+.sec { padding-block: 36px 40px; border-top: 1px solid var(--line); display: grid; gap: 24px; scroll-margin-top: 16px; }
+.sec-head { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 4px 12px; align-items: start; }
+.sec-num { font-family: var(--font-mono); font-size: var(--fs-xl); font-weight: 500; color: var(--brand); line-height: 1.15; }
+.sec-kicker { font-size: var(--fs-sm); font-weight: 600; color: var(--ink); }
+.sec-kicker span { font-weight: 400; color: var(--ink-3); }
+.sec-head h3 { font-size: var(--fs-xl); line-height: 1.25; font-weight: 600; margin-top: 4px; max-width: 34ch; }
+.sec-body { display: grid; gap: 24px; padding-left: 68px; min-width: 0; }
+.lede { max-width: 68ch; color: var(--ink-2); font-size: var(--fs-md); }
+.note { font-size: var(--fs-sm); color: var(--ink-3); max-width: 70ch; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; min-width: 0; box-shadow: var(--shadow); }
+.panel-title { font-size: var(--fs-sm); font-weight: 600; color: var(--ink); margin-bottom: 12px; }
+.panel-sub { font-size: var(--fs-xs); color: var(--ink-3); margin-top: -8px; margin-bottom: 14px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+
+/* stat strip (bordered cells, no cards) */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.stats > div { padding: 16px 18px; display: grid; gap: 2px; align-content: start; min-width: 0; }
+.stats > div + div { border-left: 1px solid var(--line); }
+.stats .v { font-size: var(--fs-xl); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.stats .l { font-size: var(--fs-sm); font-weight: 600; color: var(--ink); }
+.stats .s { font-size: var(--fs-xs); color: var(--ink-3); line-height: 1.45; }
+.up { color: var(--good); font-weight: 600; }
+
+/* 01 ledger */
+.ledger { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.ledger > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 4px; border-bottom: 1px solid var(--line); min-width: 0; }
+.ledger > div:nth-child(3n+2), .ledger > div:nth-child(3n+3) { padding-left: 20px; }
+.ledger dt { color: var(--ink-2); }
+.ledger dd { margin: 0; font-family: var(--font-mono); font-weight: 600; font-variant-numeric: tabular-nums; font-size: var(--fs-md); }
+
+/* 02 questions */
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.flow span { font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 500; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); }
+.flow i { font-style: normal; color: var(--ink-3); font-size: var(--fs-xs); }
+.q { display: grid; gap: 12px; align-content: start; }
+.q .cat { font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand-ink); }
+.q blockquote { margin: 0; font-weight: 600; line-height: 1.4; color: var(--ink); }
+.q dl { margin: 0; display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.q dl div { display: grid; grid-template-columns: 52px 1fr; gap: 8px; font-size: var(--fs-sm); line-height: 1.45; }
+.q dt { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--ink-3); padding-top: 1px; }
+.q dd { margin: 0; color: var(--ink-2); }
+.q dl div.now dt { color: var(--accent); font-weight: 600; }
+.q dl div.now dd { color: var(--ink); font-weight: 500; }
+.pillar h4 { font-size: var(--fs-lg); margin: 4px 0 8px; }
+.pillar p { color: var(--ink-2); }
+.pillar .proofline { margin-top: 12px; font-size: var(--fs-sm); color: var(--ink); background: var(--surface-2); border-radius: 8px; padding: 10px 12px; }
+
+/* 03 models */
+.kinds { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.kinds .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.kind { display: grid; gap: 10px; align-content: start; }
+.kind-label { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); font-weight: 600; }
+.kind-label b { font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 500; color: var(--ink-3); }
+.model { display: grid; gap: 2px; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); }
+.model strong { font-size: var(--fs-sm); }
+.model span { font-size: var(--fs-sm); color: var(--ink-2); line-height: 1.45; }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: step; }
+.steps li { display: grid; gap: 6px; align-content: start; padding-top: 14px; border-top: 2px solid var(--line); counter-increment: step; min-width: 0; }
+.steps li::before { content: counter(step, decimal-leading-zero); font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--brand); font-weight: 600; }
+.steps li.hot { border-top-color: var(--brand); }
+.steps strong { font-size: var(--fs-base); }
+.steps span { font-size: var(--fs-sm); color: var(--ink-2); line-height: 1.5; }
+.steps.eight { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 24px; }
+.steps .tech { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--accent); line-height: 1.4; }
+
+/* 04 kpis */
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.kpi { display: grid; gap: 4px; align-content: start; }
+.kpi .l { font-size: var(--fs-xs); font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.kpi .v { font-size: var(--fs-2xl); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+.kpi .s { font-size: var(--fs-sm); color: var(--ink-2); line-height: 1.4; }
+.chart { position: relative; width: 100%; }
+.chart svg { display: block; width: 100%; overflow: visible; }
+.chart text { font-family: var(--font-sans); }
+.ax { fill: var(--ink-3); font-size: 12px; }
+.gridl { stroke: var(--grid); stroke-width: 1; }
+.ln { stroke: var(--chart-champ); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ln-f { stroke: var(--chart-champ); stroke-width: 2; fill: none; stroke-dasharray: 5 5; opacity: 0.75; }
+.area { fill: var(--chart-champ); opacity: 0.1; }
+.dot { fill: var(--chart-champ); stroke: var(--surface); stroke-width: 2; }
+.dot-f { fill: var(--surface); stroke: var(--chart-champ); stroke-width: 2; }
+.lbl { fill: var(--ink); font-size: 12.5px; font-weight: 600; }
+.lbl-2 { fill: var(--ink-3); font-size: 11.5px; }
+.hit { fill: transparent; cursor: default; }
+.hit:hover + .guide, .hit:focus + .guide { opacity: 1; }
+.guide { stroke: var(--ink-3); stroke-width: 1; opacity: 0; pointer-events: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: var(--fs-xs); color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 14px; height: 3px; border-radius: 2px; background: var(--chart-champ); display: inline-block; }
+.sw.dash { background: repeating-linear-gradient(90deg, var(--chart-champ) 0 4px, transparent 4px 7px); }
+.sw.sq { width: 10px; height: 10px; border-radius: 3px; }
+.sw.muted { background: var(--chart-muted); }
+.sw.actual { background: var(--chart-actual); width: 3px; height: 12px; }
+.features { display: flex; flex-wrap: wrap; gap: 8px; }
+.features span { font-size: var(--fs-sm); padding: 5px 10px; border-radius: 6px; background: var(--surface-2); color: var(--ink-2); }
+
+/* tables */
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+th { text-align: left; font-weight: 600; font-size: var(--fs-xs); color: var(--ink-3); font-family: var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: middle; color: var(--ink-2); }
+tr:last-child td { border-bottom: 0; }
+td.r, th.r { text-align: right; }
+td .nm { color: var(--ink); font-weight: 600; }
+td .kd { display: block; font-size: var(--fs-xs); color: var(--ink-3); }
+tr.champ td { background: var(--surface-2); }
+.pill { display: inline-block; font-family: var(--font-mono); font-size: var(--fs-xs); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); white-space: nowrap; }
+.pill.brand { border-color: transparent; background: var(--surface-2); color: var(--brand-ink); }
+.pill.accent { border-color: transparent; background: var(--accent-soft); color: var(--accent); }
+.pill.warn { border-color: transparent; background: var(--surface-2); color: var(--ink); }
+
+/* inline bars */
+.bar-cell { display: grid; grid-template-columns: minmax(60px, 1fr) 48px; align-items: center; gap: 10px; min-width: 170px; }
+.track { height: 10px; position: relative; }
+.fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--chart-muted); border-radius: 0 4px 4px 0; }
+.fill.champ { background: var(--chart-champ); }
+.bar-cell .val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; color: var(--ink); font-weight: 500; }
+
+/* wins small multiples */
+.mult { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.mult h4 { font-size: var(--fs-sm); display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.mult h4 span { font-family: var(--font-mono); font-weight: 400; color: var(--ink-3); font-size: var(--fs-xs); }
+.hbars { display: grid; gap: 8px; }
+.hbar { display: grid; grid-template-columns: 112px minmax(0, 1fr) 34px; align-items: center; gap: 8px; font-size: var(--fs-xs); border-radius: 4px; }
+.hbar .n { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hbar .val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; color: var(--ink); }
+.hbar.top .n { color: var(--ink); font-weight: 600; }
+
+/* 09 diverging miss chart */
+.miss { display: grid; gap: 10px; }
+.miss-row { display: grid; grid-template-columns: 130px minmax(0, 1fr) 100px; align-items: center; gap: 12px; font-size: var(--fs-sm); border-radius: 4px; }
+.miss-row .n { color: var(--ink-2); }
+.miss-row.top .n { color: var(--ink); font-weight: 600; }
+.miss-row .val { font-family: var(--font-mono); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; color: var(--ink); text-align: right; white-space: nowrap; }
+.miss-track { position: relative; height: 14px; }
+.miss-track::before { content: ""; position: absolute; left: 50%; top: -6px; bottom: -6px; width: 2px; margin-left: -1px; background: var(--chart-actual); }
+.miss-fill { position: absolute; top: 2px; bottom: 2px; background: var(--chart-muted); }
+.miss-fill.under { right: 50%; border-radius: 4px 0 0 4px; margin-right: 2px; }
+.miss-fill.over { left: 50%; border-radius: 0 4px 4px 0; margin-left: 2px; }
+.miss-fill.champ { background: var(--chart-champ); }
+.miss-axis { display: grid; grid-template-columns: 130px minmax(0, 1fr) 100px; gap: 12px; font-size: var(--fs-xs); color: var(--ink-3); }
+.miss-axis div { display: flex; justify-content: space-between; }
+.miss-axis b { font-weight: 600; color: var(--accent); }
+
+/* lists */
+.ticks { display: grid; gap: 10px; }
+.ticks li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; color: var(--ink-2); line-height: 1.5; }
+.ticks li::before { content: ""; width: 8px; height: 8px; margin-top: 7px; border-radius: 2px; background: var(--ink-3); }
+.ticks.yes li::before { background: var(--chart-actual); border-radius: 50%; }
+.ticks.no li::before { background: var(--bad); }
+.ticks.stop li::before { width: 10px; height: 2px; margin-top: 10px; background: var(--bad); }
+.rules dl { margin: 0; display: grid; }
+.rules dl div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-sm); }
+.rules dl div:last-child { border-bottom: 0; }
+.rules dt { color: var(--ink-2); }
+.rules dd { margin: 0; color: var(--ink); font-weight: 600; text-align: right; }
+
+/* 10 capability list */
+.caps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+.cap { display: grid; grid-template-columns: 34px 1fr; gap: 4px 10px; padding: 14px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.cap .k { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--brand); font-weight: 600; padding-top: 3px; }
+.cap strong { font-size: var(--fs-base); }
+.cap p { grid-column: 2; font-size: var(--fs-sm); color: var(--ink-2); line-height: 1.5; }
+
+/* 11 drill chain */
+.chain { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); gap: 0; position: relative; }
+.node { display: grid; gap: 4px; align-content: start; padding: 14px 14px 14px 0; position: relative; min-width: 0; }
+.node + .node { padding-left: 18px; border-left: 1px solid var(--line); }
+.node .lvl { font-family: var(--font-mono); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); }
+.node .who { font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.node .chg { font-family: var(--font-mono); font-size: var(--fs-md); font-weight: 600; font-variant-numeric: tabular-nums; }
+.node .chg.dn { color: var(--bad); }
+.node .chg.upc { color: var(--good); }
+.node .ctx { font-size: var(--fs-xs); color: var(--ink-3); line-height: 1.45; }
+.drivers { display: grid; gap: 6px; margin-top: 4px; }
+.drivers div { display: flex; justify-content: space-between; gap: 8px; font-size: var(--fs-xs); color: var(--ink-2); }
+.drivers b { font-family: var(--font-mono); font-weight: 600; color: var(--ink); }
+.drivers .main b { color: var(--brand-ink); }
+.reco { font-size: var(--fs-sm); background: var(--surface-2); border-radius: 8px; padding: 10px 14px; color: var(--ink); }
+.reco b { font-weight: 600; }
+
+footer.foot { border-top: 1px solid var(--line); }
+footer.foot .wrap { padding-block: 24px 36px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: var(--fs-xs); color: var(--ink-3); }
+
+/* tooltip */
+#tip {
+  position: fixed; z-index: 50; pointer-events: none;
+  background: var(--ink); color: var(--bg);
+  font-size: var(--fs-xs); line-height: 1.45; padding: 7px 10px; border-radius: 6px;
+  max-width: 260px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.2);
+}
+[data-tip] { cursor: default; }
+[data-tip]:hover, [data-tip]:focus-visible { background: var(--surface-2); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1080px) {
+  .page { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 24px; }
+  .rail { display: none; }
+  .toc-mobile { display: block; margin-bottom: 8px; }
+  .toc-mobile summary { cursor: pointer; font-weight: 600; font-size: var(--fs-sm); padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  .toc-mobile ol { padding: 10px 14px; display: grid; gap: 4px; }
+  .toc-mobile a { font-size: var(--fs-sm); text-decoration: none; }
+  .toc-mobile a span { font-family: var(--font-mono); color: var(--ink-3); margin-right: 8px; }
+}
+@media (max-width: 900px) {
+  .sec-body { padding-left: 0; }
+  .grid-3, .mult { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kinds > .kind:first-child { grid-column: 1 / -1; }
+  .kpis, .steps, .steps.eight, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proof > div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .proof > div:nth-child(n+3) { border-top: 1px solid var(--mast-line); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats > div:nth-child(3) { border-left: 0; }
+  .stats > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ledger > div:nth-child(3n+2), .ledger > div:nth-child(3n+3) { padding-left: 4px; }
+  .ledger > div:nth-child(2n) { padding-left: 20px; }
+  .chain { grid-template-columns: minmax(0, 1fr); }
+  .node + .node { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
+  .node { padding-right: 0; }
+}
+@media (max-width: 640px) {
+  .grid-2, .grid-3, .mult, .caps, .kinds, .kinds .pair { grid-template-columns: minmax(0, 1fr); }
+  .kpis, .steps, .steps.eight { grid-template-columns: minmax(0, 1fr); }
+  .sec-head { grid-template-columns: minmax(0, 1fr); }
+  .sec-num { font-size: var(--fs-lg); }
+  .miss-row, .miss-axis { grid-template-columns: 96px minmax(0, 1fr) 78px; gap: 8px; }
+  .hbar { grid-template-columns: 104px minmax(0, 1fr) 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="mast-top">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">M</div>
+        <div>
+          <p class="brand-name">Medical Sales AI</p>
+          <p class="brand-sub">Forecasting and insights platform · proof of concept</p>
+        </div>
+      </div>
+      <p class="eyebrow">Product overview · October 2026</p>
+    </div>
+    <h1>Five years of medical sales history, turned into <em>forecasts you can check</em> and answers you can ask for.</h1>
+    <p class="mast-lede">Managers ask a question in plain English. The system answers with a forecast from a model that already proved itself on a year it never saw, or traces any change down to the product behind it. When nothing is reliable enough, it says so instead of guessing.</p>
+    <div class="proof">
+      <div><p class="v num">250,000</p><p class="l">Real transactions</p><p class="s">Jan 2021 to Dec 2025, 27 fields per line</p></div>
+      <div><p class="v num">881</p><p class="l">Backtested contests</p><p class="s">6 models compete per metric, scope and grain</p></div>
+      <div><p class="v num">2.9%</p><p class="l">Monthly forecast error</p><p class="s">Whole-business net sales, 12 held-back months of 2025</p></div>
+      <div><p class="v num">1.2%</p><p class="l">Full-year 2025 miss</p><p class="s">Chronos-2, trained on 2021 to 2024 only</p></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap page">
+  <nav class="rail" aria-label="Contents">
+    <div>
+      <p class="eyebrow">The presentation</p>
+      <a href="#data"><span>01</span><span>The Data</span></a>
+      <a href="#insights"><span>02</span><span>Business Insights</span></a>
+      <a href="#solution"><span>03</span><span>AI Native Solution</span></a>
+      <a href="#overview"><span>04</span><span>Project Overview</span></a>
+      <a href="#workflow"><span>05</span><span>End-to-End Workflow</span></a>
+    </div>
+    <div>
+      <p class="eyebrow">More detail</p>
+      <a href="#user-flow"><span>06</span><span>User Flow</span></a>
+      <a href="#business-case"><span>07</span><span>The Business Case</span></a>
+      <a href="#models"><span>08</span><span>Models Tested</span></a>
+      <a href="#accuracy"><span>09</span><span>Actual vs Predicted</span></a>
+      <a href="#features"><span>10</span><span>Features Delivered</span></a>
+      <a href="#deep-dive"><span>11</span><span>Deep-Dive Intelligence</span></a>
+    </div>
+  </nav>
+
+  <main>
+    <details class="toc-mobile">
+      <summary>Contents · 11 sections</summary>
+      <ol>
+        <li><a href="#data"><span>01</span>The Data</a></li>
+        <li><a href="#insights"><span>02</span>Business Insights</a></li>
+        <li><a href="#solution"><span>03</span>AI Native Solution</a></li>
+        <li><a href="#overview"><span>04</span>Project Overview</a></li>
+        <li><a href="#workflow"><span>05</span>End-to-End Workflow</a></li>
+        <li><a href="#user-flow"><span>06</span>User Flow</a></li>
+        <li><a href="#business-case"><span>07</span>The Business Case</a></li>
+        <li><a href="#models"><span>08</span>Models Tested</a></li>
+        <li><a href="#accuracy"><span>09</span>Actual vs Predicted</a></li>
+        <li><a href="#features"><span>10</span>Features Delivered</a></li>
+        <li><a href="#deep-dive"><span>11</span>Deep-Dive Intelligence</a></li>
+      </ol>
+    </details>
+
+    <div class="part"><h2>Part one · The presentation</h2><p>The data, the problem, the models, the live status, and how a question becomes an answer.</p></div>
+
+    <!-- 01 -->
+    <section class="sec" id="data">
+      <header class="sec-head">
+        <p class="sec-num">01</p>
+        <div>
+          <p class="sec-kicker">The Data <span>· what the platform is built on</span></p>
+          <h3>Five years of recorded transactions, and until now no view of what comes next.</h3>
+        </div>
+      </header>
+      <div class="sec-body">
+        <p class="lede">A medical and pharmaceutical distributor recorded more than 250,000 transaction lines between January 2021 and December 2025, covering every branch, route and product. That history could only describe the past. Planning ran on last year's shape, and every "why did sales move" question meant digging through spreadsheets by hand.</p>
+        <div class="panel">
+          <p class="panel-title">How the business is sliced</p>
+          <p class="panel-sub">Distinct values per dimension in the dataset</p>
+          <dl class="ledger">
+            <div><dt>Suppliers</dt><dd>3,000</dd></div>
+            <div><dt>Branches</dt><dd>1,500</dd></div>
+            <div><dt>Categories</dt><dd>1,500</dd></div>
+            <div><dt>Product types</dt><dd>700</dd></div>
+            <div><dt>Products</dt><dd>20,000</dd></div>
+            <div><dt>Routes</dt><dd>3,000</dd></div>
+            <div><dt>Customer types</dt><dd>500</dd></div>
+            <div><dt>Customers</dt><dd>50,000</dd></div>
+            <div><dt>Payment methods</dt><dd>500</dd></div>
+          </dl>
+        </div>
+        <p class="note">Individual customers are tracked by ID and roll up into customer types. They are not forecast one by one, because each customer has too little history to forecast reliably.</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="sec" id="insights">
+      <header class="sec-head">
+        <p class="sec-num">02</p>
+        <div>
+          <p class="sec-kicker">Business Insights <span>· the problem, and how we solve it</span></p>
+          <h3>The business already collects the data. It just couldn't get answers out of it.</h3>
+        </div>
+      </header>
+      <div class="sec-body">
+        <p class="lede">The product is an AI layer on top of the existing records. It answers the six questions business leaders ask most, moving from what happened to what to do next.</p>
+        <div class="flow" aria-label="Decision process">
+          <span>Understand</span><i>→</i><span>Predict</span><i>→</i><span>Investigate</span><i>→</i><span>Prioritize</span><i>→</i><span>Act</span>
+        </div>
+        <div class="grid-3">
+          <article class="panel q">
+            <p class="cat">Performance and root cause</p>
+            <blockquote>What happened to our sales, and what drove the change?</blockquote>
+            <dl><div><dt>Before</dt><dd>Days of spreadsheet work cross-referencing branches.</dd></div><div class="now"><dt>Now</dt><dd>The exact branch, category and product behind a change, traced in seconds.</dd></div></dl>
+          </article>
+          <article class="panel q">
+            <p class="cat">Forecasting</p>
+            <blockquote>What should we expect our sales to look like in the coming months?</blockquote>
+            <dl><div><dt>Before</dt><dd>Gut feel, or a trend line with no measured accuracy.</dd></div><div class="now"><dt>Now</dt><dd>A forecast for any metric and scope, for next week, month or year.</dd></div></dl>
+          </article>
+          <article class="panel q">
+            <p class="cat">Business drivers</p>
+            <blockquote>Which branches, categories, routes or products are driving performance?</blockquote>
+            <dl><div><dt>Before</dt><dd>No single view brings these together.</dd></div><div class="now"><dt>Now</dt><dd>The top 10 movers at every level, ranked by real impact.</dd></div></dl>
+          </article>
+          <article class="panel q">
+            <p class="cat">Early risk detection</p>
+            <blockquote>Which areas need attention before they hit our results?</blockquote>
+            <dl><div><dt>Before</dt><dd>Underperformance appears in the closing report, too late to fix.</dd></div><div class="now"><dt>Now</dt><dd>Every branch and category forecast on its own, so risk shows up weeks before the quarter closes.</dd></div></dl>
+          </article>
+          <article class="panel q">
+            <p class="cat">Growth quality</p>
+            <blockquote>Is our growth broad, or carried by a few products, branches or customers?</blockquote>
+            <dl><div><dt>Before</dt><dd>A strong headline can hide one outlier doing all the work.</dd></div><div class="now"><dt>Now</dt><dd>Every result flagged as concentrated or broadly spread.</dd></div></dl>
+          </article>
+          <article class="panel q">
+            <p class="cat">Forecast reliability</p>
+            <blockquote>How reliable is this forecast, and how far can we rely on it?</blockquote>
+            <dl><div><dt>Before</dt><dd>Forecasts arrive with no record of how often they are right.</dd></div><div class="now"><dt>Now</dt><dd>Every number ships with its measured error, and the system declines when nothing clears the bar.</dd></div></dl>
+          </article>
+        </div>
+        <div class="grid-2">
+          <article class="panel pillar">
+            <p class="eyebrow">Decompose</p>
+            <h4>Every answer traced inside your own data</h4>
+            <p>Any number is broken down to the exact branch, category or product behind it and explained in plain English. Nobody has to dig through dashboards or write a query.</p>
+          </article>
+          <article class="panel pillar">
+            <p class="eyebrow">Predict</p>
+            <h4>Every metric and scope, already tested</h4>
+            <p>Net sales, profit and units for every branch, route, category, product, supplier and customer type, forecast for next week, month or year.</p>
+            <p class="proofline">302 real scopes, each tested against held-back history, with 6 models competing for every one.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="sec" id="solution">
+      <header class="sec-head">
+        <p class="sec-num">03</p>
+        <div>
+          <p class="sec-kicker">AI Native Solution <span>· which model, and why</span></p>
+          <h3>Six models compete for every forecast. The one closest to real history gets the job.</h3>
+        </div>
+      </header>
+      <div class="sec-body">
+        <div class="kinds">
+          <div class="kind">
+            <p class="kind-label">Statistical baselines <b>4</b></p>
+            <div class="pair">
+              <div class="model"><strong>Naive (last value)</strong><span>Repeats the most recent number. The baseline every other model must beat.</span></div>
+              <div class="model"><strong>Moving average</strong><span>Averages the last few periods, so one odd month can't throw it off.</span></div>
+              <div class="model"><strong>Linear trend</strong><span>Extends the straight-line trend. Strong where growth is steady.</span></div>
+              <div class="model"><strong>Seasonal naive</strong><span>Repeats the same period one year back. Built for a yearly rhythm.</span></div>
+            </div>
+          </div>
+          <div class="kind">
+            <p class="kind-label">Foundation model <b>1</b></p>
+            <div class="model"><strong>Chronos-2</strong><span>A forecasting model pretrained on millions of real time series. It finds trend and seasonality on its own, with no retraining, and returns a range as well as a point.</span></div>
+          </div>
+          <div class="kind">
+            <p class="kind-label">Large language model <b>1</b></p>
+            <div class="model"><strong>Claude Haiku 4.5</strong><span>Reads the sales history as text and predicts the next value. It is scored offline and only used where it beat all five other models.</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <p class="panel-title">How a champion gets picked</p>
+          <ol class="steps">
+            <li><strong>A practice exam first</strong><span>Each model forecasts past periods where the real answer is already known.</span></li>
+            <li><strong>Every guess is measured</strong><span>The gap to the real number is scored as a percentage error.</span></li>
+            <li><strong>The closest one wins</strong><span>The winner becomes champion for that exact metric, scope and time grain.</span></li>
+            <li class="hot"><strong>It still has to clear a bar</strong><span>A winner more than 40% off is rejected. A weak guess is never shown as an answer.</span></li>
+          </ol>
+        </div>
+        <div class="stats">
+          <div><p class="v num">302</p><p class="l">Scopes tested monthly</p><p class="s">Every branch, route, category, product type, customer type and supplier, plus products</p></div>
+          <div><p class="v num">277</p><p class="l">Scopes tested weekly</p><p class="s">Products with too little weekly history never enter</p></div>
+          <div><p class="v num">302</p><p class="l">Scopes tested yearly</p><p class="s">Full-year totals, scored on the 2025 holdout</p></div>
+          <div><p class="v num">0</p><p class="l">Models chosen at question time</p><p class="s">The winner is decided in advance and looked up</p></div>
+        </div>
+        <p class="note">In the live model lab, a presenter picks a scope and period and runs the five live models side by side. The engine's processing log streams every step: data loading, the train/test split, each model's input and raw output, then the scoring.</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="sec" id="overview">
+      <header class="sec-head">
+        <p class="sec-num">04</p>
+        <div>
+          <p class="sec-kicker">Project Overview <span>· current status across every scope and grain</span></p>
+          <h3>A live view of where the business stands, with the forecast's model and accuracy named.</h3>
+        </div>
+      </header>
+      <div class="sec-body">
+        <div class="panel">
+          <div class="kpis">
+            <div class="kpi"><p class="l">Net sales 2025</p><p class="v">37.19M</p><p class="s"><span class="up">↑ 3.3%</span> vs 2024</p></div>
+            <div class="kpi"><p class="l">Profit 2025</p><p class="v">12.81M</p><p class="s"><span class="up">↑ 3.5%</span> vs 2024</p></div>
+            <div class="kpi"><p class="l">Forecast 2026</p><p class="v">37.74M</p><p class="s">Net sales, via Chronos-2</p></div>
+            <div class="kpi"><p class="l">Forecast confidence</p><p class="v">High</p><p class="s">Champion of the yearly backtest, 1.2% off on 2025</p></div>
+          </div>
+        </div>
+        <div class="panel">
+          <p class="panel-title">Net sales by year, whole business</p>
+          <p class="panel-sub">Recorded 2021 to 2025, with the Chronos-2 forecast for 2026</p>
+          <div class="chart" id="trend" role="img" aria-label="Net sales by year: 2021 34.12M, 2022 34.64M, 2023 35.53M, 2024 36.01M, 2025 37.19M, 2026 forecast 37.74M"></div>
+          <div class="legend" style="margin-top:10px"><span><i class="sw"></i>Recorded</span><span><i class="sw dash"></i>Forecast</span></div>
+        </div>
+        <div>
+          <p class="panel-title">What the dashboard offers</p>
+          <div class="features">
+            <span>Grain: week, month or year</span><span>Any metric and scope</span><span>Actual vs forecast trend</span><span>AI insights panel</span><span>Scope matrix with drill-in</span><span>Ask AI box for plain-English questions</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="sec" id="workflow">
+      <header class="sec-head">
+        <p class="sec-num">05</p>
+        <div>
+          <p class="sec-kicker">End-to-End Workflow <span>· question to answer, stage by stage</span></p>
+          <h3>Every question runs through the same eight stages, and the log shows each one.</h3>
+        </div>
+      </header>
+      <div class="sec-body">
+        <ol class="steps eight">
+          <li><strong>Question in</strong><span class="tech">Raw text capture</span><span>Plain English, with no syntax or dropdowns to learn.</span></li>
+          <li><strong>Intent and scope</strong><span class="tech">3 constrained Claude Haiku 4.5 calls</span><span>Reads the time grain, matches the scope to real names, and decides "what is" or "why did".</span></li>
+          <li><strong>Data retrieval</strong><span class="tech">Resample over 250,000 rows</span><span>Filters to the scope and grain. Every number is a sum of recorded rows.</span></li>
+          <li><strong>Champion lookup</strong><span class="tech">Offline backtest results</span><span>Finds the model that won this metric, scope and grain. No winner on record means a refusal.</span></li>
+          <li><strong>Forecast or attribution</strong><span class="tech">Champion model, or pure sums</span><span>A forecast runs the champion. A "why" question runs no model and walks branch, category, product.</span></li>
+          <li class="hot"><strong>Validation gates</strong><span class="tech">40% floor, confidence decay</span><span>Rejects weak champions, lowers confidence further out, and labels recorded periods as actuals.</span></li>
+          <li><strong>AI explanation</strong><span class="tech">Grounded and verified</span><span>The AI narrates computed figures only. The figure must appear in its text, or it is replaced.</span></li>
+          <li><strong>Answer out</strong><span class="tech">Structured response</span><span>The number, its period, the model and its record, the confidence, and the chart.</span></li>
+        </ol>
+        <div class="grid-2">
+          <div class="panel rules">
+            <p class="panel-title">Model and business rules</p>
+            <dl>
+              <div><dt>Candidates per contest</dt><dd>6</dd></div>
+              <div><dt>Champion selection</dt><dd>Per metric × scope × grain</dd></div>
+              <div><dt>Holdout</dt><dd>Train 2021–2024, test 2025</dd></div>
+              <div><dt>Reliability floor</dt><dd>Reject above 40% error</dd></div>
+              <div><dt>Forecast horizons</dt><dd>Week, month, year</dd></div>
+            </dl>
+          </div>
+          <div class="panel rules">
+            <p class="panel-title">Data inputs</p>
+            <dl>
+              <div><dt>Transaction lines</dt><dd>250,000 · 2021–2025</dd></div>
+              <div><dt>Dimensions</dt><dd>7</dd></div>
+              <div><dt>Per-line fields</dt><dd>Quantity, price, cost, discount</dd></div>
+              <div><dt>Validated metrics</dt><dd>Net sales, gross sales, profit, units</dd></div>
+              <div><dt>Backtest score tables</dt><dd>881 contests</dd></div>
+            </dl>
+          </div>
+        </div>
+        <p class="note">Re-running the offline scoring re-selects every champion against the newest complete year. A model has to win the holdout again before it answers questions.</p>
+      </div>
+    </section>
+
+    <div class="part" style="margin-top:12px"><h2>Part two · More detail</h2><p>Reference material for deeper questions: the user flow, the brief, the evidence and what shipped.</p></div>
+
+    <!-- 06 -->
+    <section class="sec" id="user-flow">
+      <header class="sec-head">
+        <p class="sec-num">06</p>
+        <div>
+          <p class="sec-kicker">User Flow <span>· how a question becomes an answer</span></p>
+          <h3>One question, seven stages, one answer. Three of the stages exist to refuse when the data can't support one.</h3>
+        </div>
+      </header>
+      <div class="sec-body">
+        <div class="stats">
+          <div><p class="v num">7</p><p class="l">Stages</p><p class="s">Question in to answer out</p></div>
+          <div><p class="v num">3</p><p class="l">LLM calls before any number</p><p class="s">Extraction only, JSON-constrained</p></div>
+          <div><p class="v num">1</p><p class="l">Model run per forecast</p><p class="s">The pre-selected champion</p></div>
+          <div><p class="v num">0</p><p class="l">Models run for a "why"</p><p class="s">Pure summation over recorded rows</p></div>
+        </div>
+        <div class="panel">
+          <p class="panel-title">Four questions, four different paths</p>
+          <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Question typed</th><th class="r">Models</th><th class="r">Path</th></tr></thead>
+                <tbody>
+                  <tr><td>What will net sales be next month?</td><td class="r mono">1</td><td class="r"><span class="pill brand">Champion forecast</span></td></tr>
+                  <tr><td>Why did Vancouver Branch sales change in 2025?</td><td class="r mono">0</td><td class="r"><span class="pill accent">Attribution drill-down</span></td></tr>
+                  <tr><td>What was profit in June 2024?</td><td class="r mono">0</td><td class="r"><span class="pill">Recorded actual</span></td></tr>
+                  <tr><td>What will Winnipeg Branch revenue be in 2027?</td><td class="r mono">1</td><td class="r"><span class="pill warn">Forecast, lower confidence</span></td></tr>
+                </tbody>
+              </table>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="panel">
+            <p class="panel-title">Where the flow stops instead of answering</p>
+            <ul class="ticks stop">
+              <li><span><b>No champion on record.</b> The question is refused, never decided on the spot.</span></li>
+              <li><span><b>Above the 40% error floor.</b> 33 monthly and 175 weekly scopes return nothing.</span></li>
+              <li><span><b>Too little data.</b> A scope needs 12 or more test months, or 52 or more test weeks.</span></li>
+            </ul>
+            <p class="note" style="margin-top:14px">A refusal is a designed outcome. The alternative is a number with no evidence behind it.</p>
+          </div>
+          <div class="panel">
+            <p class="panel-title">Every answer carries its provenance</p>
+            <ul class="ticks yes">
+              <li><span>The figure and its exact period</span></li>
+              <li><span>Which model, and why it was chosen</span></li>
+              <li><span>That model's measured error for this scope</span></li>
+              <li><span>A confidence level with its reason</span></li>
+              <li><span>The full history series behind the chart</span></li>
+              <li><span>A grounded narrative and a named recommendation</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="sec" id="business-case">
+      <header class="sec-head">
+        <p class="sec-num">07</p>
+        <div>
+          <p class="sec-kicker">The Business Case <span>· problem, objective, approach</span></p>
+          <h3>Forecasting a distribution business in a way anyone can check.</h3>
+        </div>
+      </header>
+      <div class="sec-body">
+        <div class="stats">
+          <div><p class="v num">250,000</p><p class="l">Transaction rows</p><p class="s">Real recorded line items</p></div>
+          <div><p class="v num">2021–2025</p><p class="l">History covered</p><p class="s">Jan 2021 to Dec 2025</p></div>
+          <div><p class="v num">8</p><p class="l">Scope levels</p><p class="s">Whole business plus 7 dimensions</p></div>
+          <div><p class="v num">4</p><p class="l">Validated metrics</p><p class="s">Net sales, gross sales, profit, units</p></div>
+        </div>
+        <div class="grid-2">
+          <div class="panel">
+            <p class="panel-title">The problem</p>
+            <ul class="ticks no">
+              <li><span>Five years and 250,000 rows, with no forward view</span></li>
+              <li><span>Planning stuck on last year's shape</span></li>
+              <li><span>"Why did sales move?" answered by manual guesswork</span></li>
+              <li><span>No track record, so no trust in any forecast</span></li>
+            </ul>
+          </div>
+          <div class="panel">
+            <p class="panel-title">The objective</p>
+            <ul class="ticks yes">
+              <li><span>Plain-English answers across 4 metrics, 8 scopes and any grain</span></li>
+              <li><span>Every figure grounded in real transaction rows</span></li>
+              <li><span>The model and its measured error shown with every answer</span></li>
+              <li><span>Decline questions the data can't support</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="panel">
+          <p class="panel-title">Four rules the whole system is built on</p>
+          <ol class="steps">
+            <li><strong>Score, never assume</strong><span>6 candidate models and one real holdout. Accuracy is measured on unseen 2025 data across 881 contests.</span></li>
+            <li><strong>A champion per contest</strong><span>The winner is picked per metric, scope and grain, offline, before any question is asked.</span></li>
+            <li><strong>Gate before showing</strong><span>Error above 40% is refused. Thin scopes are never scored. Confidence fades with distance.</span></li>
+            <li><strong>AI narrates, never computes</strong><span>The AI explains numbers and never calculates them. Every figure is verified against its text.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="sec" id="models">
+      <header class="sec-head">
+        <p class="sec-num">08</p>
+        <div>
+          <p class="sec-kicker">Models Tested <span>· six candidates, one real holdout</span></p>
+          <h3>Chronos-2 wins all six whole-business contests. Below the total, the winner changes.</h3>
+        </div>
+      </header>
+      <div class="sec-body">
+        <div class="panel">
+          <p class="panel-title">The six candidates, ranked</p>
+          <p class="panel-sub">Whole-business net sales, trained on 2021–2024 and scored on held-back 2025. MAPE is mean absolute percentage error; lower is better.</p>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Candidate</th><th>Monthly MAPE</th><th class="r">Weekly MAPE</th><th class="r">2025 full year</th></tr></thead>
+              <tbody id="rank-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <p class="panel-title">Contests won below the whole-business level</p>
+          <p class="panel-sub">One winner per dimensional contest, counted by grain. 881 contests in total.</p>
+          <div class="mult" id="wins"></div>
+        </div>
+        <p class="note">No single model wins everywhere. Chronos-2 takes 173 of 277 weekly contests but only 59 of 302 yearly ones, where linear trend leads with 76. Even the naive baseline wins 57 weekly scopes. Picking one model globally would have been the wrong model for most of the business, which is why a champion is chosen per metric, scope and grain.</p>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="sec" id="accuracy">
+      <header class="sec-head">
+        <p class="sec-num">09</p>
+        <div>
+          <p class="sec-kicker">Actual vs Predicted <span>· what we forecast, what happened</span></p>
+          <h3>Trained only on 2021–2024, Chronos-2 forecast full-year 2025 net sales within 1.2%.</h3>
+        </div>
+      </header>
+      <div class="sec-body">
+        <div class="panel">
+          <p class="panel-title">Full-year 2025 net sales: each model's forecast against the recorded 37.19M</p>
+          <p class="panel-sub">Bars show how far each forecast landed from the actual, left for under and right for over</p>
+          <div class="miss" id="miss"></div>
+          <div class="miss-axis" aria-hidden="true"><span></span><div><span>25% under</span><b>Actual</b><span>25% over</span></div><span></span></div>
+          <div class="legend" style="margin-top:14px"><span><i class="sw sq"></i>Champion</span><span><i class="sw sq muted"></i>Other candidates</span><span><i class="sw actual"></i>Recorded actual</span></div>
+        </div>
+        <div class="stats">
+          <div><p class="v num">1.6%</p><p class="l">Full-year profit miss</p><p class="s">Chronos-2: 12.61M forecast vs 12.81M recorded</p></div>
+          <div><p class="v num">2.9%</p><p class="l">Monthly net sales MAPE</p><p class="s">Chronos-2 across 12 held-back months</p></div>
+          <div><p class="v num">2.9%</p><p class="l">Monthly profit MAPE</p><p class="s">Chronos-2, same holdout</p></div>
+          <div><p class="v num">6 of 6</p><p class="l">Whole-business contests</p><p class="s">Won by Chronos-2: 2 metrics × 3 grains</p></div>
+        </div>
+        <div class="panel">
+          <p class="panel-title">Read these results with two caveats</p>
+          <ul class="ticks">
+            <li><span><b>A full-year total is a forgiving test.</b> A heavy month over and a heavy month under can cancel out. Monthly MAPE is the stricter reading of the same model.</span></li>
+            <li><span><b>This is the whole business only.</b> Each branch, category and product ran its own six-model contest, shown in Models Tested.</span></li>
+          </ul>
+          <p class="note" style="margin-top:12px">Accuracy is measured on one real held-back year, 2025. It is evidence, not a guarantee for every future year.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="sec" id="features">
+      <header class="sec-head">
+        <p class="sec-num">10</p>
+        <div>
+          <p class="sec-kicker">Features Delivered <span>· everything shipped in this project</span></p>
+          <h3>Eight capability groups shipped, with refusing to answer built in as a feature.</h3>
+        </div>
+      </header>
+      <div class="sec-body">
+        <div class="stats">
+          <div><p class="v num">3</p><p class="l">Forecast grains</p><p class="s">Weekly, monthly, yearly</p></div>
+          <div><p class="v num">881</p><p class="l">Validated champions</p><p class="s">302 monthly · 277 weekly · 302 yearly</p></div>
+          <div><p class="v num">8</p><p class="l">Scopes answerable</p><p class="s">Whole business plus 7 dimensions</p></div>
+          <div><p class="v num">124</p><p class="l">Automated regression checks</p><p class="s">74 forecast and value · 50 attribution</p></div>
+        </div>
+        <div class="caps">
+          <div class="cap"><span class="k">01</span><strong>Ask in plain English</strong><p>No syntax or fields to learn. Three LLM calls extract grain, scope and intent. Past periods come back labelled as actuals.</p></div>
+          <div class="cap"><span class="k">02</span><strong>Forecast at every grain and scope</strong><p>Weekly, monthly and yearly forecasts across 8 scopes, from 881 contests with 6 models each.</p></div>
+          <div class="cap"><span class="k">03</span><strong>Champion transparency</strong><p>Every answer names the model, why it was chosen, and its measured backtest error.</p></div>
+          <div class="cap"><span class="k">04</span><strong>Growth and decline attribution</strong><p>Rises and falls use the same machinery, drilling business, branch, category, product with pure row sums.</p></div>
+          <div class="cap"><span class="k">05</span><strong>Grounded AI narration</strong><p>The AI describes numbers only. The figure must appear in its text, and recommendations must name real entities.</p></div>
+          <div class="cap"><span class="k">06</span><strong>Confidence and reliability gates</strong><p>Error above 40% is refused, confidence fades with distance, and every refusal states its reason.</p></div>
+          <div class="cap"><span class="k">07</span><strong>Live model comparison lab</strong><p>Five live candidates side by side on any scope, with real per-model logs and errors in one view.</p></div>
+          <div class="cap"><span class="k">08</span><strong>Status matrix and interface</strong><p>Every value at every grain with its period-over-period change, flags for validated scopes, and light and dark themes.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="sec" id="deep-dive">
+      <header class="sec-head">
+        <p class="sec-num">11</p>
+        <div>
+          <p class="sec-kicker">Deep-Dive Intelligence <span>· why sales moved, traced to a product</span></p>
+          <h3>Any change is traced through branch, category and product to the factor that moved.</h3>
+        </div>
+      </header>
+      <div class="sec-body">
+        <p class="lede">No model and no AI arithmetic are involved. The system walks real transaction rows one level at a time, always to full depth, in the same way for growth and decline. Below is a live result from the running system: 2025 against 2024.</p>
+        <div class="panel">
+          <p class="panel-title">Why did Vancouver Branch net sales fall in 2025?</p>
+          <div class="chain">
+            <div class="node"><p class="lvl">Branch</p><p class="who">Vancouver Branch</p><p class="chg dn">−0.5%</p><p class="ctx">2.44M → 2.43M net sales</p></div>
+            <div class="node"><p class="lvl">Category</p><p class="who">Neurology</p><p class="chg dn">−29.5%</p><p class="ctx">190.6K → 134.5K, 31.2% of the category-level fall</p></div>
+            <div class="node"><p class="lvl">Product</p><p class="who">Amlodipine Tablet</p><p class="chg dn">−76.3%</p><p class="ctx">24.7K → 5.8K, 24.9% of Neurology's fall</p></div>
+            <div class="node"><p class="lvl">Driver</p><p class="who">What moved</p>
+              <div class="drivers">
+                <div class="main"><span>Units sold</span><b>−58.8%</b></div>
+                <div><span>Average price</span><b>−42.5%</b></div>
+                <div><span>Distinct customers</span><b>−18.8%</b></div>
+              </div>
+            </div>
+            <div class="node"><p class="lvl">Recommendation</p><p class="who">Start with units sold</p><p class="ctx">Units fell from 272 to 112, the largest of the three factors measured at product level.</p></div>
+          </div>
+        </div>
+        <div class="panel">
+          <p class="panel-title">Why did the whole business grow 3.3% in 2025?</p>
+          <div class="chain">
+            <div class="node"><p class="lvl">Total</p><p class="who">Whole business</p><p class="chg upc">+3.3%</p><p class="ctx">36.01M → 37.19M net sales</p></div>
+            <div class="node"><p class="lvl">Branch</p><p class="who">Victoria Branch</p><p class="chg upc">+13.6%</p><p class="ctx">22.4% of the branch-level change</p></div>
+            <div class="node"><p class="lvl">Category</p><p class="who">Diabetes</p><p class="chg upc">+33.2%</p><p class="ctx">187.3K → 249.4K within Victoria</p></div>
+            <div class="node"><p class="lvl">Product</p><p class="who">Calcium Syrup</p><p class="chg upc">+224.2%</p><p class="ctx">7.7K → 24.9K</p></div>
+            <div class="node"><p class="lvl">Driver</p><p class="who">What moved</p>
+              <div class="drivers">
+                <div class="main"><span>Average price</span><b>+104.9%</b></div>
+                <div><span>Distinct customers</span><b>+58.8%</b></div>
+                <div><span>Units sold</span><b>+58.2%</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="reco">The AI only narrates these numbers. <b>Its recommendation must name a real entity from the drill-down</b>, or a deterministic fallback replaces it.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Medical Sales AI · proof of concept</p>
+    <p>Figures are taken from the running system. Backtests train on 2021–2024 and score on held-back 2025.</p>
+  </div>
+</footer>
+
+<div id="tip" hidden></div>
+
+<script>
+(function () {
+  const MODELS = [
+    { key: 'chronos', label: 'Chronos-2', kind: 'Foundation model', month: 2.9, week: 4.7, full: { pct: 1.2, dir: 'under', pred: 36.75 } },
+    { key: 'claude', label: 'Claude Haiku 4.5', kind: 'Large language model', month: 3.9, week: 17.2, full: { pct: 2.8, dir: 'under', pred: 36.15 } },
+    { key: 'seasonal', label: 'Seasonal naive', kind: 'Statistical baseline', month: 4.0, week: 7.0, full: { pct: 3.2, dir: 'under', pred: 36.01 } },
+    { key: 'linear', label: 'Linear trend', kind: 'Statistical baseline', month: 8.4, week: 8.5, full: { pct: 2.2, dir: 'over', pred: 38.01 } },
+    { key: 'ma', label: 'Moving average', kind: 'Statistical baseline', month: 12.8, week: 15.2, full: { pct: 8.9, dir: 'over', pred: 40.49 } },
+    { key: 'naive', label: 'Naive (last value)', kind: 'Statistical baseline', month: 24.6, week: 21.8, full: { pct: 22.4, dir: 'over', pred: 45.53 } },
+  ];
+  const WINS = {
+    Monthly: { total: 302, rows: [['Chronos-2', 103], ['Claude Haiku 4.5', 83], ['Seasonal naive', 52], ['Linear trend', 28], ['Moving average', 20], ['Naive (last value)', 16]] },
+    Weekly: { total: 277, rows: [['Chronos-2', 173], ['Naive (last value)', 57], ['Linear trend', 15], ['Moving average', 15], ['Claude Haiku 4.5', 14], ['Seasonal naive', 3]] },
+    Yearly: { total: 302, rows: [['Linear trend', 76], ['Claude Haiku 4.5', 62], ['Chronos-2', 59], ['Seasonal naive', 57], ['Moving average', 37], ['Naive (last value)', 11]] },
+  };
+  const TREND = [
+    { y: '2021', v: 34121976.51 }, { y: '2022', v: 34637533.43 }, { y: '2023', v: 35534847.6 },
+    { y: '2024', v: 36013719.21 }, { y: '2025', v: 37192816.68 }, { y: '2026', v: 37743672.0, f: true },
+  ];
+
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const m = (v) => (v / 1e6).toFixed(2) + 'M';
+
+  // 08: ranked table with an inline bar on the monthly column
+  const maxMonth = 25;
+  document.getElementById('rank-body').innerHTML = MODELS.map((r, i) => {
+    const champ = i === 0;
+    const w = Math.max(2, (r.month / maxMonth) * 100);
+    const full = r.full.pct.toFixed(1) + '% ' + r.full.dir;
+    return '<tr class="' + (champ ? 'champ' : '') + '">' +
+      '<td><span class="nm">' + esc(r.label) + '</span><span class="kd">' + esc(r.kind) + (champ ? ' · champion' : '') + '</span></td>' +
+      '<td><div class="bar-cell" tabindex="0" data-tip="' + esc(r.label + ': ' + r.month.toFixed(1) + '% average monthly error in 2025') + '"><div class="track"><div class="fill' + (champ ? ' champ' : '') + '" style="width:' + w + '%"></div></div><span class="val">' + r.month.toFixed(1) + '%</span></div></td>' +
+      '<td class="r mono num">' + r.week.toFixed(1) + '%</td>' +
+      '<td class="r mono num">' + full + '</td></tr>';
+  }).join('');
+
+  // 08: wins small multiples (shared scale across the three panels)
+  const winMax = 173;
+  document.getElementById('wins').innerHTML = Object.entries(WINS).map(([grain, g]) => {
+    const top = Math.max(...g.rows.map((r) => r[1]));
+    return '<div><h4>' + grain + ' <span>' + g.total + ' contests</span></h4><div class="hbars">' +
+      g.rows.map(([name, n]) => {
+        const isTop = n === top;
+        return '<div class="hbar' + (isTop ? ' top' : '') + '" tabindex="0" data-tip="' + esc(name + ' won ' + n + ' of ' + g.total + ' ' + grain.toLowerCase() + ' contests (' + Math.round((n / g.total) * 100) + '%)') + '">' +
+          '<span class="n">' + esc(name) + '</span>' +
+          '<div class="track"><div class="fill' + (isTop ? ' champ' : '') + '" style="width:' + Math.max(1.5, (n / winMax) * 100) + '%"></div></div>' +
+          '<span class="val">' + n + '</span></div>';
+      }).join('') + '</div></div>';
+  }).join('');
+
+  // 09: diverging miss chart around the recorded actual (scale: 25% each side)
+  const span = 25;
+  document.getElementById('miss').innerHTML = MODELS.map((r, i) => {
+    const champ = i === 0;
+    const w = Math.min(50, (r.full.pct / span) * 50);
+    return '<div class="miss-row' + (champ ? ' top' : '') + '" tabindex="0" data-tip="' + esc(r.label + ' forecast ' + r.full.pred.toFixed(2) + 'M against 37.19M recorded: ' + r.full.pct.toFixed(1) + '% ' + r.full.dir) + '">' +
+      '<span class="n">' + esc(r.label) + '</span>' +
+      '<div class="miss-track"><div class="miss-fill ' + r.full.dir + (champ ? ' champ' : '') + '" style="width:calc(' + w + '% - 2px)"></div></div>' +
+      '<span class="val">' + r.full.pct.toFixed(1) + '% ' + r.full.dir + '</span></div>';
+  }).join('');
+
+  // 04: line chart drawn at the container's real pixel width so text never scales
+  const NS = 'http://www.w3.org/2000/svg';
+  function drawTrend() {
+    const host = document.getElementById('trend');
+    const W = Math.max(280, host.clientWidth);
+    const H = 230, ml = 52, mr = W < 480 ? 70 : 96, mt = 18, mb = 30;
+    const lo = 33e6, hi = 39e6;
+    const x = (i) => ml + (i * (W - ml - mr)) / (TREND.length - 1);
+    const y = (v) => mt + (1 - (v - lo) / (hi - lo)) * (H - mt - mb);
+    let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" aria-hidden="true">';
+    [34e6, 36e6, 38e6].forEach((t) => {
+      s += '<line class="gridl" x1="' + ml + '" x2="' + (W - mr + 10) + '" y1="' + y(t) + '" y2="' + y(t) + '"></line>';
+      s += '<text class="ax" x="' + (ml - 10) + '" y="' + (y(t) + 4) + '" text-anchor="end">' + (t / 1e6) + 'M</text>';
+    });
+    const rec = TREND.filter((d) => !d.f);
+    const path = rec.map((d, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(d.v)).join(' ');
+    s += '<path class="area" d="' + path + ' L' + x(rec.length - 1) + ' ' + (H - mb) + ' L' + x(0) + ' ' + (H - mb) + ' Z"></path>';
+    s += '<path class="ln" d="' + path + '"></path>';
+    s += '<path class="ln-f" d="M' + x(4) + ' ' + y(TREND[4].v) + ' L' + x(5) + ' ' + y(TREND[5].v) + '"></path>';
+    TREND.forEach((d, i) => {
+      s += '<text class="ax" x="' + x(i) + '" y="' + (H - 8) + '" text-anchor="middle">' + d.y + (d.f ? ' F' : '') + '</text>';
+    });
+    TREND.forEach((d, i) => {
+      const colW = (W - ml - mr) / (TREND.length - 1);
+      const tip = d.y + (d.f ? ' forecast (Chronos-2): ' : ' recorded: ') + m(d.v);
+      s += '<rect class="hit" tabindex="0" x="' + (x(i) - colW / 2) + '" y="' + mt + '" width="' + colW + '" height="' + (H - mt - mb) + '" data-tip="' + esc(tip) + '"></rect>';
+      s += '<line class="guide" x1="' + x(i) + '" x2="' + x(i) + '" y1="' + mt + '" y2="' + (H - mb) + '"></line>';
+    });
+    rec.forEach((d, i) => { s += '<circle class="dot" cx="' + x(i) + '" cy="' + y(d.v) + '" r="4.5"></circle>'; });
+    s += '<circle class="dot-f" cx="' + x(5) + '" cy="' + y(TREND[5].v) + '" r="5"></circle>';
+    s += '<text class="lbl" x="' + (x(0)) + '" y="' + (y(TREND[0].v) + 22) + '" text-anchor="start">34.12M</text>';
+    s += '<text class="lbl" x="' + (x(4) - 8) + '" y="' + (y(TREND[4].v) - 12) + '" text-anchor="end">37.19M</text>';
+    s += '<text class="lbl" x="' + (x(5) + 10) + '" y="' + (y(TREND[5].v) - 4) + '">37.74M</text>';
+    s += '<text class="lbl-2" x="' + (x(5) + 10) + '" y="' + (y(TREND[5].v) + 12) + '">forecast</text>';
+    s += '</svg>';
+    host.innerHTML = s;
+  }
+  drawTrend();
+  let rz;
+  window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(drawTrend, 120); });
+
+  // tooltip for every [data-tip] mark (hover and keyboard focus)
+  const tip = document.getElementById('tip');
+  function show(el, cx, cy) {
+    tip.textContent = el.getAttribute('data-tip');
+    tip.hidden = false;
+    const r = tip.getBoundingClientRect();
+    let left = cx + 14, top = cy + 14;
+    if (left + r.width > window.innerWidth - 8) left = cx - r.width - 14;
+    if (top + r.height > window.innerHeight - 8) top = cy - r.height - 14;
+    tip.style.left = Math.max(8, left) + 'px';
+    tip.style.top = Math.max(8, top) + 'px';
+  }
+  document.addEventListener('pointermove', (e) => {
+    const el = e.target.closest && e.target.closest('[data-tip]');
+    if (el) show(el, e.clientX, e.clientY); else tip.hidden = true;
+  });
+  document.addEventListener('focusin', (e) => {
+    const el = e.target.closest && e.target.closest('[data-tip]');
+    if (!el) { tip.hidden = true; return; }
+    const r = el.getBoundingClientRect();
+    show(el, r.left + r.width / 2, r.bottom);
+  });
+  document.addEventListener('focusout', () => { tip.hidden = true; });
+
+  // contents rail: mark the section currently in view
+  const links = [...document.querySelectorAll('.rail a')];
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        links.forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id ? 'true' : 'false'));
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    document.querySelectorAll('.sec').forEach((s) => io.observe(s));
+  }
+})();
+</script>
+
+</body></html>

@@ -4,7 +4,6 @@ backend/.env
 frontend/.env
 *.env
 !*.env.example
-
 # Python
 __pycache__/
 *.pyc
@@ -31,6 +30,3 @@ Thumbs.db
 
 # Claude Code session-local state -- not project source
 .claude/
-Medical-sales-presentations/
-Recruiting_Questions_6_Sets_Final.xlsx
-Recruiting_Questions_6_Sets_Graded.xlsx
